@@ -20,8 +20,7 @@
 
   body {
     background: #1a1008;
-    background-image: 
-      radial-gradient(ellipse at 50% 0%, #2a1a08 0%, #0d0803 100%);
+    background-image: radial-gradient(ellipse at 50% 0%, #2a1a08 0%, #0d0803 100%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -30,22 +29,14 @@
     font-family: 'Crimson Pro', serif;
   }
 
-  .desk {
-    position: relative;
-    width: 100%;
-    max-width: 760px;
-  }
+  .desk { position: relative; width: 100%; max-width: 760px; }
 
-  /* Candle glow effect */
   .glow {
-    position: fixed;
-    top: 0; left: 50%;
+    position: fixed; top: 0; left: 50%;
     transform: translateX(-50%);
-    width: 600px;
-    height: 600px;
+    width: 600px; height: 600px;
     background: radial-gradient(ellipse at 50% 30%, rgba(255,180,60,0.12) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
   .parchment {
@@ -56,10 +47,7 @@
       linear-gradient(180deg, #ede0c0 0%, #f2e8d0 20%, #ede0c0 80%, #d4c09a 100%);
     border-radius: 2px;
     padding: 60px 70px 80px;
-    box-shadow:
-      0 0 0 1px rgba(100,70,20,0.3),
-      0 0 40px rgba(0,0,0,0.8),
-      inset 0 0 60px rgba(150,100,30,0.15);
+    box-shadow: 0 0 0 1px rgba(100,70,20,0.3), 0 0 40px rgba(0,0,0,0.8), inset 0 0 60px rgba(150,100,30,0.15);
     z-index: 1;
     animation: paperIn 1s ease-out both;
   }
@@ -69,435 +57,245 @@
     to { opacity: 1; transform: translateY(0) rotate(0deg); }
   }
 
-  /* Torn/aged edges */
   .parchment::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 2px;
-    box-shadow: inset 0 0 25px rgba(100,60,10,0.3);
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0; border-radius: 2px;
+    box-shadow: inset 0 0 25px rgba(100,60,10,0.3); pointer-events: none;
   }
 
-  /* Decorative border */
-  .border-outer {
-    border: 2px solid var(--gold);
-    padding: 30px;
-    position: relative;
-  }
-  .border-inner {
-    border: 1px solid rgba(154,123,46,0.5);
-    padding: 30px;
-  }
+  .border-outer { border: 2px solid var(--gold); padding: 30px; position: relative; }
+  .border-inner { border: 1px solid rgba(154,123,46,0.5); padding: 30px; }
 
-  /* Corner ornaments */
-  .border-outer::before,
-  .border-outer::after {
-    content: '✦';
-    position: absolute;
-    color: var(--gold);
-    font-size: 18px;
-    top: -10px;
-    background: var(--parchment);
-    background-image: linear-gradient(180deg, #ede0c0 0%, #f2e8d0 20%);
+  .border-outer::before, .border-outer::after {
+    content: '✦'; position: absolute; color: var(--gold); font-size: 18px; top: -10px;
+    background: var(--parchment); background-image: linear-gradient(180deg, #ede0c0 0%, #f2e8d0 20%);
     padding: 0 4px;
   }
   .border-outer::before { left: 20px; }
   .border-outer::after { right: 20px; }
 
-  .bottom-corners::before,
-  .bottom-corners::after {
-    content: '✦';
-    position: absolute;
-    color: var(--gold);
-    font-size: 18px;
-    bottom: -10px;
-    background: var(--parchment);
-    background-image: linear-gradient(180deg, #f2e8d0 80%, #d4c09a 100%);
+  .bottom-corners::before, .bottom-corners::after {
+    content: '✦'; position: absolute; color: var(--gold); font-size: 18px; bottom: -10px;
+    background: var(--parchment); background-image: linear-gradient(180deg, #f2e8d0 80%, #d4c09a 100%);
     padding: 0 4px;
   }
   .bottom-corners::before { left: 20px; }
   .bottom-corners::after { right: 20px; }
 
-  .header {
-    text-align: center;
-    margin-bottom: 32px;
-  }
-
-  .crown {
-    font-size: 36px;
-    display: block;
-    margin-bottom: 8px;
-    filter: sepia(1);
-  }
+  .header { text-align: center; margin-bottom: 32px; }
+  .crown { font-size: 36px; display: block; margin-bottom: 8px; filter: sepia(1); }
 
   h1 {
-    font-family: 'IM Fell English', serif;
-    font-size: 42px;
-    color: var(--red);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    line-height: 1.1;
+    font-family: 'IM Fell English', serif; font-size: 42px; color: var(--red);
+    letter-spacing: 3px; text-transform: uppercase; line-height: 1.1;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
   }
 
   .subtitle {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 15px;
-    color: var(--ink-faded);
-    margin-top: 8px;
-    letter-spacing: 1px;
+    font-family: 'IM Fell English', serif; font-style: italic;
+    font-size: 15px; color: var(--ink-faded); margin-top: 8px; letter-spacing: 1px;
   }
 
-  .divider {
-    text-align: center;
-    color: var(--gold);
-    font-size: 20px;
-    letter-spacing: 8px;
-    margin: 20px 0;
-    opacity: 0.8;
-  }
+  .divider { text-align: center; color: var(--gold); font-size: 20px; letter-spacing: 8px; margin: 20px 0; opacity: 0.8; }
 
   .preamble {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 13px;
-    text-align: center;
-    color: var(--ink-faded);
-    margin-bottom: 24px;
-    letter-spacing: 0.5px;
+    font-family: 'IM Fell English', serif; font-style: italic; font-size: 13px;
+    text-align: center; color: var(--ink-faded); margin-bottom: 24px; letter-spacing: 0.5px;
   }
 
-  .clauses {
-    list-style: none;
-    counter-reset: clause;
-    margin-bottom: 28px;
-  }
+  .clauses { list-style: none; margin-bottom: 28px; }
 
   .clause {
-    counter-increment: clause;
-    display: flex;
-    gap: 16px;
-    margin-bottom: 20px;
-    align-items: flex-start;
-    animation: fadeIn 0.5s ease both;
+    display: flex; gap: 16px; margin-bottom: 20px;
+    align-items: flex-start; animation: fadeIn 0.5s ease both;
   }
-
   .clause:nth-child(1) { animation-delay: 0.3s; }
   .clause:nth-child(2) { animation-delay: 0.5s; }
   .clause:nth-child(3) { animation-delay: 0.7s; }
   .clause:nth-child(4) { animation-delay: 0.9s; }
-  .clause:nth-child(5) { animation-delay: 1.1s; }
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateX(-10px); }
     to { opacity: 1; transform: translateX(0); }
   }
 
-  .clause-num {
-    font-family: 'IM Fell English', serif;
-    font-size: 18px;
-    color: var(--red);
-    min-width: 28px;
-    padding-top: 1px;
-  }
+  .clause-num { font-family: 'IM Fell English', serif; font-size: 18px; color: var(--red); min-width: 28px; padding-top: 1px; }
+  .clause-text { font-size: 16.5px; color: var(--ink); line-height: 1.7; }
+  .clause-text strong { font-weight: 600; color: var(--red); }
 
-  .clause-text {
-    font-size: 16.5px;
-    color: var(--ink);
-    line-height: 1.7;
-  }
-
-  .clause-text strong {
-    font-weight: 600;
-    color: var(--red);
-  }
-
-  .lives-display {
-    display: flex;
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .life-heart {
-    font-size: 20px;
-    filter: sepia(0.5) hue-rotate(-30deg) saturate(2);
-  }
+  .lives-display { display: flex; gap: 8px; margin-top: 6px; }
+  .life-heart { font-size: 20px; cursor: pointer; }
 
   .final-clause {
-    background: rgba(139,26,26,0.06);
-    border-left: 3px solid var(--red);
-    padding: 12px 16px;
-    margin: 24px 0;
-    font-size: 16px;
-    color: var(--ink);
-    line-height: 1.7;
-    font-style: italic;
+    background: rgba(139,26,26,0.06); border-left: 3px solid var(--red);
+    padding: 12px 16px; margin: 24px 0; font-size: 16px; color: var(--ink);
+    line-height: 1.7; font-style: italic;
   }
 
-  /* Signatures section */
-  .sig-section {
-    margin-top: 32px;
+  /* SIGN SECTION */
+  .sign-section { margin-top: 36px; }
+
+  .sign-title {
+    font-family: 'IM Fell English', serif; font-size: 18px; color: var(--ink-faded);
+    text-align: center; margin-bottom: 8px; letter-spacing: 2px;
+  }
+  .sign-subtitle {
+    font-family: 'IM Fell English', serif; font-style: italic; font-size: 13px;
+    text-align: center; color: rgba(61,43,26,0.6); margin-bottom: 24px;
   }
 
-  .sig-title {
-    font-family: 'IM Fell English', serif;
-    font-size: 18px;
-    color: var(--ink-faded);
-    text-align: center;
-    margin-bottom: 24px;
-    letter-spacing: 2px;
+  .name-selector { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; }
+
+  .name-btn {
+    font-family: 'IM Fell English', serif; font-size: 15px; letter-spacing: 1px;
+    padding: 8px 20px; background: transparent; border: 1.5px solid var(--gold);
+    color: var(--ink-faded); cursor: pointer; transition: all 0.2s;
+  }
+  .name-btn:hover { background: rgba(154,123,46,0.1); color: var(--ink); }
+  .name-btn.active { background: var(--red); border-color: var(--red); color: var(--parchment); box-shadow: 0 2px 8px rgba(139,26,26,0.3); }
+  .name-btn.done { background: rgba(50,100,50,0.15); border-color: #4a7a4a; color: #2a5a2a; pointer-events: none; }
+  .name-btn.done::after { content: ' ✓'; }
+
+  .sign-form { display: none; }
+  .sign-form.visible { display: block; animation: fadeIn 0.3s ease; }
+
+  .sign-form-title {
+    font-family: 'IM Fell English', serif; font-size: 20px; color: var(--red);
+    text-align: center; margin-bottom: 20px;
   }
 
-  .signatures-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 40px;
+  .upload-area {
+    border: 2px dashed var(--gold); padding: 24px; text-align: center;
+    cursor: pointer; transition: all 0.2s; margin-bottom: 16px; position: relative;
+    background: rgba(154,123,46,0.04);
+  }
+  .upload-area:hover { background: rgba(154,123,46,0.1); border-color: var(--red); }
+  .upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-label { font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px; color: var(--ink-faded); pointer-events: none; }
+  .upload-label .icon { font-size: 30px; display: block; margin-bottom: 8px; }
+
+  .photo-preview-wrap { text-align: center; margin-bottom: 16px; display: none; }
+  .photo-preview-wrap.visible { display: block; }
+  .photo-preview {
+    width: 90px; height: 90px; border-radius: 50%;
+    object-fit: cover; border: 3px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2); display: inline-block;
+  }
+  .change-photo {
+    display: block; font-family: 'IM Fell English', serif; font-style: italic;
+    font-size: 12px; color: rgba(61,43,26,0.5); margin-top: 6px; cursor: pointer;
+    background: none; border: none; text-decoration: underline;
   }
 
-  .sig-block {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .canvas-label { font-family: 'IM Fell English', serif; font-size: 14px; color: var(--ink-faded); margin-bottom: 8px; display: block; }
+
+  .canvas-wrapper {
+    position: relative; border: 1.5px solid var(--ink-faded);
+    background: rgba(255,255,255,0.55); margin-bottom: 8px; cursor: crosshair;
   }
 
-  .sig-name {
-    font-family: 'IM Fell English', serif;
-    font-size: 15px;
-    color: var(--ink-faded);
-    letter-spacing: 1px;
-  }
+  canvas#sigCanvas { display: block; width: 100%; height: 140px; touch-action: none; }
 
-  .sig-line-wrapper {
-    position: relative;
+  .canvas-actions { display: flex; gap: 10px; margin-bottom: 20px; }
+  .clear-btn {
+    font-family: 'IM Fell English', serif; font-size: 13px; font-style: italic;
+    background: none; border: 1px solid rgba(61,43,26,0.4); color: var(--ink-faded);
+    padding: 5px 14px; cursor: pointer; transition: all 0.2s;
   }
+  .clear-btn:hover { background: rgba(139,26,26,0.08); border-color: var(--red); color: var(--red); }
 
-  .sig-input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1.5px solid var(--ink-faded);
-    outline: none;
-    font-family: 'Crimson Pro', serif;
-    font-size: 22px;
-    font-style: italic;
-    color: var(--ink);
-    padding: 4px 0;
-    transition: border-color 0.3s;
-    cursor: pointer;
+  .submit-sig-btn {
+    font-family: 'IM Fell English', serif; font-size: 16px; letter-spacing: 2px;
+    color: var(--parchment); background: linear-gradient(135deg, #6b1010 0%, #9a1a1a 50%, #6b1010 100%);
+    border: 2px solid #7a1010; padding: 14px 32px; cursor: pointer;
+    transition: all 0.3s; box-shadow: 0 4px 15px rgba(139,26,26,0.4), inset 0 1px 0 rgba(255,200,150,0.2);
+    width: 100%; text-transform: uppercase;
   }
+  .submit-sig-btn:hover { background: linear-gradient(135deg, #8b1a1a 0%, #b52020 50%, #8b1a1a 100%); transform: translateY(-1px); }
+  .submit-sig-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-  .sig-input:focus {
-    border-bottom-color: var(--red);
+  /* Signed list */
+  .signed-list { margin-top: 28px; }
+  .signed-list-title { font-family: 'IM Fell English', serif; font-size: 14px; color: var(--ink-faded); text-align: center; margin-bottom: 14px; letter-spacing: 1px; }
+  .signed-entries { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .signed-entry {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(74,122,74,0.08); border: 1px solid rgba(74,122,74,0.3); padding: 8px 12px;
   }
+  .signed-entry img.thumb { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+  .signed-entry-info { flex: 1; min-width: 0; }
+  .signed-entry-name { font-family: 'IM Fell English', serif; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+  .signed-entry-sig { max-width: 80px; max-height: 28px; display: block; }
 
-  .sig-input.signed {
-    color: var(--red);
-    font-size: 26px;
-    border-bottom-color: var(--red);
-  }
-
-  .sig-hint {
-    font-size: 11px;
-    color: rgba(61,43,26,0.5);
-    font-style: italic;
-    margin-top: 2px;
-  }
-
-  /* Seal */
-  .seal-area {
-    text-align: center;
-    margin-top: 32px;
-  }
-
+  .seal-area { text-align: center; margin-top: 32px; }
   .seal {
-    display: inline-block;
-    width: 90px;
-    height: 90px;
+    display: inline-block; width: 90px; height: 90px;
     background: radial-gradient(circle, #9a1515 0%, #5c0a0a 60%, #3a0606 100%);
-    border-radius: 50%;
-    position: relative;
-    box-shadow: 
-      0 0 0 3px #7a1010,
-      0 0 0 6px rgba(139,26,26,0.2),
-      0 4px 20px rgba(0,0,0,0.4);
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 50%; position: relative;
+    box-shadow: 0 0 0 3px #7a1010, 0 0 0 6px rgba(139,26,26,0.2), 0 4px 20px rgba(0,0,0,0.4);
   }
-
-  .seal:hover {
-    transform: scale(1.05);
-    box-shadow: 
-      0 0 0 3px #9a2020,
-      0 0 0 6px rgba(139,26,26,0.3),
-      0 6px 24px rgba(0,0,0,0.5);
-  }
-
   .seal::before {
-    content: '⚜';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 36px;
-    color: rgba(255,220,150,0.9);
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    content: '⚜'; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); font-size: 36px; color: rgba(255,220,150,0.9);
   }
+  .seal-text { display: block; font-family: 'IM Fell English', serif; font-style: italic; font-size: 12px; color: var(--ink-faded); margin-top: 8px; letter-spacing: 1px; }
 
-  .seal-text {
-    display: block;
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 12px;
-    color: var(--ink-faded);
-    margin-top: 8px;
-    letter-spacing: 1px;
+  .closing { text-align: center; margin-top: 28px; font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px; color: var(--ink-faded); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    color: #f2e8d0; font-family: 'IM Fell English', serif; font-style: italic;
+    padding: 12px 28px; border-radius: 2px; font-size: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5); transition: transform 0.3s ease; z-index: 200;
+    background: var(--seal-red); white-space: nowrap;
   }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: #2a5a2a; }
 
-  .closing {
-    text-align: center;
-    margin-top: 28px;
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 14px;
-    color: var(--ink-faded);
+  /* Sending overlay */
+  .sending-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    z-index: 300; justify-content: center; align-items: center; flex-direction: column; gap: 18px;
   }
+  .sending-overlay.active { display: flex; }
+  .sending-text { font-family: 'IM Fell English', serif; font-style: italic; font-size: 20px; color: #f2e8d0; }
+  .spinner { width: 44px; height: 44px; border: 3px solid rgba(242,232,208,0.25); border-top-color: #f2e8d0; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Submit button */
-  .submit-area {
-    text-align: center;
-    margin-top: 32px;
-  }
-
-  .submit-btn {
-    font-family: 'IM Fell English', serif;
-    font-size: 17px;
-    letter-spacing: 2px;
-    color: var(--parchment);
-    background: linear-gradient(135deg, #6b1010 0%, #9a1a1a 50%, #6b1010 100%);
-    border: 2px solid #7a1010;
-    padding: 14px 40px;
-    cursor: pointer;
-    transition: all 0.3s;
-    box-shadow: 0 4px 15px rgba(139,26,26,0.4), inset 0 1px 0 rgba(255,200,150,0.2);
-    text-transform: uppercase;
-  }
-
-  .submit-btn:hover {
-    background: linear-gradient(135deg, #8b1a1a 0%, #b52020 50%, #8b1a1a 100%);
-    box-shadow: 0 6px 20px rgba(139,26,26,0.6), inset 0 1px 0 rgba(255,200,150,0.3);
-    transform: translateY(-1px);
-  }
-
-  .submit-btn:active {
-    transform: translateY(1px);
-    box-shadow: 0 2px 8px rgba(139,26,26,0.4);
-  }
-
-  /* Success modal */
+  /* Modal */
   .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    z-index: 100;
-    justify-content: center;
-    align-items: center;
-    animation: fadeInBg 0.3s ease;
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 100; justify-content: center; align-items: center;
   }
-
-  .modal-overlay.active {
-    display: flex;
-  }
-
-  @keyframes fadeInBg {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
+  .modal-overlay.active { display: flex; animation: fadeInBg 0.3s ease; }
+  @keyframes fadeInBg { from { opacity: 0; } to { opacity: 1; } }
 
   .modal {
-    background: var(--parchment);
-    background-image: linear-gradient(180deg, #ede0c0 0%, #f2e8d0 50%, #ede0c0 100%);
-    padding: 50px 60px;
-    text-align: center;
-    max-width: 460px;
+    background: var(--parchment); background-image: linear-gradient(180deg, #ede0c0 0%, #f2e8d0 50%, #ede0c0 100%);
+    padding: 50px 60px; text-align: center; max-width: 460px;
     box-shadow: 0 0 0 2px var(--gold), 0 20px 60px rgba(0,0,0,0.8);
-    animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
   }
-
-  @keyframes modalIn {
-    from { opacity: 0; transform: scale(0.8) rotate(-2deg); }
-    to { opacity: 1; transform: scale(1) rotate(0deg); }
-  }
-
-  .modal h2 {
-    font-family: 'IM Fell English', serif;
-    font-size: 28px;
-    color: var(--red);
-    margin: 16px 0 12px;
-  }
-
-  .modal p {
-    font-size: 16px;
-    color: var(--ink-faded);
-    line-height: 1.7;
-    font-style: italic;
-  }
-
-  .modal-seal {
-    font-size: 50px;
-    display: block;
-    animation: sealBounce 0.5s ease 0.2s both;
-  }
-
-  @keyframes sealBounce {
-    0% { transform: scale(0) rotate(-180deg); }
-    80% { transform: scale(1.2) rotate(10deg); }
-    100% { transform: scale(1) rotate(0deg); }
-  }
-
+  @keyframes modalIn { from { opacity:0; transform:scale(0.8) rotate(-2deg); } to { opacity:1; transform:scale(1) rotate(0deg); } }
+  .modal h2 { font-family: 'IM Fell English', serif; font-size: 28px; color: var(--red); margin: 16px 0 12px; }
+  .modal p { font-size: 16px; color: var(--ink-faded); line-height: 1.7; font-style: italic; }
+  .modal-seal { font-size: 50px; display: block; animation: sealBounce 0.5s ease 0.2s both; }
+  @keyframes sealBounce { 0%{transform:scale(0) rotate(-180deg);} 80%{transform:scale(1.2) rotate(10deg);} 100%{transform:scale(1) rotate(0deg);} }
   .modal-close {
-    font-family: 'IM Fell English', serif;
-    background: none;
-    border: 1.5px solid var(--gold);
-    color: var(--ink-faded);
-    padding: 8px 24px;
-    margin-top: 20px;
-    cursor: pointer;
-    font-size: 14px;
-    letter-spacing: 1px;
-    transition: all 0.2s;
+    font-family: 'IM Fell English', serif; background: none; border: 1.5px solid var(--gold);
+    color: var(--ink-faded); padding: 8px 24px; margin-top: 20px; cursor: pointer;
+    font-size: 14px; letter-spacing: 1px; transition: all 0.2s;
   }
-  .modal-close:hover {
-    background: rgba(154,123,46,0.1);
-  }
-
-  /* Warning toast */
-  .toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--seal-red);
-    color: #f2e8d0;
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    padding: 12px 28px;
-    border-radius: 2px;
-    font-size: 15px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
-    z-index: 200;
-  }
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-  }
+  .modal-close:hover { background: rgba(154,123,46,0.1); }
 
   @media (max-width: 600px) {
-    .parchment { padding: 40px 30px 60px; }
-    .border-outer, .border-inner { padding: 20px; }
-    h1 { font-size: 30px; }
-    .signatures-grid { grid-template-columns: 1fr; gap: 20px; }
-    .modal { padding: 40px 30px; }
+    .parchment { padding: 40px 28px 60px; }
+    .border-outer, .border-inner { padding: 16px; }
+    h1 { font-size: 28px; }
+    .signed-entries { grid-template-columns: 1fr; }
+    .modal { padding: 40px 28px; }
   }
 </style>
 </head>
@@ -529,27 +327,27 @@
           <li class="clause">
             <span class="clause-num">I.</span>
             <span class="clause-text">
-              Should Alfonso commit some <strong>Big and Egregious Act</strong> that doth annoy the entirety of the group, 
+              Should Alfonso commit some <strong>Big and Egregious Act</strong> that doth annoy the entirety of the group,
               he shall be <strong>KICKED OUT</strong> of the friend group forthwith and without negotiation.
             </span>
           </li>
           <li class="clause">
             <span class="clause-num">II.</span>
             <span class="clause-text">
-              Should Alfonso, through the mere power of <strong>words and messages</strong>, manage to annoy 
-              more than <strong>two (2) members</strong> in the span of a single day — he shall face immediate 
+              Should Alfonso, through the mere power of <strong>words and messages</strong>, manage to annoy
+              more than <strong>two (2) members</strong> in the span of a single day — he shall face immediate
               <strong>EXPULSION</strong> from the group.
             </span>
           </li>
           <li class="clause">
             <span class="clause-num">III.</span>
             <span class="clause-text">
-              Alfonso is hereby <strong>FORBIDDEN</strong> from kicking any member out of the group. 
+              Alfonso is hereby <strong>FORBIDDEN</strong> from kicking any member out of the group.
               Each violation shall cost him one (1) Life. He possesses exactly:
               <div class="lives-display">
-                <span class="life-heart" id="h1">❤️</span>
-                <span class="life-heart" id="h2">❤️</span>
-                <span class="life-heart" id="h3">❤️</span>
+                <span class="life-heart">❤️</span>
+                <span class="life-heart">❤️</span>
+                <span class="life-heart">❤️</span>
               </div>
               Upon exhaustion of all lives, <strong>permanent removal</strong> is enacted.
             </span>
@@ -557,71 +355,77 @@
           <li class="clause">
             <span class="clause-num">IV.</span>
             <span class="clause-text">
-              Should Alfonso instigate <strong>Big Drama</strong> — of the magnitude of the Nahla Incident 
+              Should Alfonso instigate <strong>Big Drama</strong> — of the magnitude of the Nahla Incident
               or greater — he shall be removed from the group <strong>effective immediately</strong>.
             </span>
           </li>
         </ul>
 
         <div class="final-clause">
-          ❝ This contract represents Alfonso's <strong>last chance</strong>. 
-          He hath done too much. He hath not been a good friend. 
+          ❝ This contract represents Alfonso's <strong>last chance</strong>.
+          He hath done too much. He hath not been a good friend.
           Should he continue in such ways, the consequences are sealed herein. ❞
         </div>
 
         <div class="divider">— ✦ —</div>
 
-        <div class="sig-section">
-          <p class="sig-title">✒ Signatures of the Council ✒</p>
-          
-          <div class="signatures-grid">
-            <div class="sig-block">
-              <span class="sig-name">Ryan</span>
-              <div class="sig-line-wrapper">
-                <input class="sig-input" type="text" placeholder="Sign here..." data-name="Ryan" maxlength="30">
-              </div>
-              <span class="sig-hint">Click to sign</span>
+        <!-- SIGN SECTION -->
+        <div class="sign-section">
+          <p class="sign-title">✒ Sign the Contract ✒</p>
+          <p class="sign-subtitle">Select thy name · Upload thy photo · Draw thy signature</p>
+
+          <div class="name-selector" id="nameSelector">
+            <button class="name-btn" data-name="Ryan" onclick="selectName(this)">Ryan</button>
+            <button class="name-btn" data-name="Mylo" onclick="selectName(this)">Mylo</button>
+            <button class="name-btn" data-name="Ektor" onclick="selectName(this)">Ektor</button>
+            <button class="name-btn" data-name="Mahbeer" onclick="selectName(this)">Mahbeer</button>
+            <button class="name-btn" data-name="Zohan" onclick="selectName(this)">Zohan</button>
+            <button class="name-btn" data-name="Jiahan" onclick="selectName(this)">Jiahan</button>
+          </div>
+
+          <div class="sign-form" id="signForm">
+            <p class="sign-form-title" id="formTitle">Signing as: —</p>
+
+            <!-- Photo upload -->
+            <div class="upload-area" id="uploadArea">
+              <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)">
+              <span class="upload-label">
+                <span class="icon">📸</span>
+                Upload a photo of thyself
+              </span>
             </div>
-            <div class="sig-block">
-              <span class="sig-name">Mylo</span>
-              <div class="sig-line-wrapper">
-                <input class="sig-input" type="text" placeholder="Sign here..." data-name="Mylo" maxlength="30">
-              </div>
-              <span class="sig-hint">Click to sign</span>
+
+            <div class="photo-preview-wrap" id="photoPreviewWrap">
+              <img class="photo-preview" id="photoPreview" src="" alt="Your photo">
+              <button class="change-photo" onclick="changePhoto()">change photo</button>
             </div>
-            <div class="sig-block">
-              <span class="sig-name">Ektor</span>
-              <div class="sig-line-wrapper">
-                <input class="sig-input" type="text" placeholder="Sign here..." data-name="Ektor" maxlength="30">
-              </div>
-              <span class="sig-hint">Click to sign</span>
+
+            <!-- Hidden file input for re-upload -->
+            <input type="file" id="photoInputHidden" accept="image/*" style="display:none" onchange="handlePhoto(event)">
+
+            <!-- Signature canvas -->
+            <span class="canvas-label">Draw thy signature below:</span>
+            <div class="canvas-wrapper">
+              <canvas id="sigCanvas"></canvas>
             </div>
-            <div class="sig-block">
-              <span class="sig-name">Mahbeer</span>
-              <div class="sig-line-wrapper">
-                <input class="sig-input" type="text" placeholder="Sign here..." data-name="Mahbeer" maxlength="30">
-              </div>
-              <span class="sig-hint">Click to sign</span>
+            <div class="canvas-actions">
+              <button class="clear-btn" onclick="clearCanvas()">✕ Clear</button>
             </div>
-            <div class="sig-block">
-              <span class="sig-name">Zohan</span>
-              <div class="sig-line-wrapper">
-                <input class="sig-input" type="text" placeholder="Sign here..." data-name="Zohan" maxlength="30">
-              </div>
-              <span class="sig-hint">Click to sign</span>
-            </div>
-            <div class="sig-block">
-              <span class="sig-name">Jiahan</span>
-              <div class="sig-line-wrapper">
-                <input class="sig-input" type="text" placeholder="Sign here..." data-name="Jiahan" maxlength="30">
-              </div>
-              <span class="sig-hint">Click to sign</span>
-            </div>
+
+            <button class="submit-sig-btn" id="submitSigBtn" onclick="submitSignature()">
+              ⚖ Submit My Signature ⚖
+            </button>
+          </div>
+
+          <!-- Signed entries -->
+          <div class="signed-list" id="signedList" style="display:none;">
+            <p class="signed-list-title">— Sealed by the Council —</p>
+            <div class="signed-entries" id="signedEntries"></div>
           </div>
         </div>
 
         <div class="seal-area">
-          <div class="seal" title="The Official Seal"></div>
+          <div class="seal"></div>
           <span class="seal-text">Official Seal of the Friendgroup Council</span>
         </div>
 
@@ -630,100 +434,243 @@
           <p style="font-size:17px; margin-top:4px; color: var(--red);">Your Wife 💍</p>
         </div>
 
-        <div class="submit-area">
-          <button class="submit-btn" onclick="submitContract()">⚖ Seal the Contract ⚖</button>
-        </div>
-
       </div>
     </div>
   </div>
+</div>
+
+<!-- Sending overlay -->
+<div class="sending-overlay" id="sendingOverlay">
+  <div class="spinner"></div>
+  <p class="sending-text">Dispatching to the Council...</p>
 </div>
 
 <!-- Modal -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <span class="modal-seal">⚜️</span>
-    <h2>Contract Sealed!</h2>
-    <p>
-      The Alfonso Contract hath been signed and sealed.<br><br>
-      Alfonso, thou hast been warned. The Council hath spoken.
-      <br><br>
-      <em id="signer-list" style="font-size:14px; color: var(--red);"></em>
-    </p>
+    <h2>Signature Received!</h2>
+    <p id="modalMsg">Thy signature hath been sealed and sent to the Council.</p>
     <button class="modal-close" onclick="closeModal()">Close Scroll</button>
   </div>
 </div>
 
 <!-- Toast -->
-<div class="toast" id="toast">All members must sign before sealing!</div>
+<div class="toast" id="toast"></div>
 
 <script>
-  // Auto-sign with name on focus + input
-  const inputs = document.querySelectorAll('.sig-input');
-  
-  inputs.forEach(input => {
-    input.addEventListener('focus', function() {
-      if (!this.value) {
-        this.value = this.dataset.name;
-        this.classList.add('signed');
-      }
-    });
-    
-    input.addEventListener('input', function() {
-      if (this.value.trim()) {
-        this.classList.add('signed');
-      } else {
-        this.classList.remove('signed');
-      }
-    });
-  });
+  const WEBHOOK = 'https://discord.com/api/webhooks/1486332414153461893/Oy-zNAssl5-YFUdC2FZxpOlh0_lFJPPxnzrkKeUGHA-0fVBPhE6e58YBVheEjGnS-JJG';
 
-  // Heart click for fun
-  document.querySelectorAll('.life-heart').forEach((h, i) => {
-    h.addEventListener('click', function() {
-      this.style.opacity = this.style.opacity === '0.2' ? '1' : '0.2';
-      this.textContent = this.style.opacity === '0.2' ? '🖤' : '❤️';
-    });
-  });
+  let currentName = null;
+  let photoDataURL = null;
+  let signedMembers = {};
 
-  function showToast(msg) {
+  // ── Canvas ──
+  const canvas = document.getElementById('sigCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, lastX = 0, lastY = 0, hasDrawn = false;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.strokeStyle = '#1a0a00';
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+
+  window.addEventListener('resize', () => { resizeCanvas(); });
+  setTimeout(resizeCanvas, 120);
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return [src.clientX - rect.left, src.clientY - rect.top];
+  }
+
+  canvas.addEventListener('mousedown', e => { drawing = true; [lastX, lastY] = getPos(e); e.preventDefault(); });
+  canvas.addEventListener('mousemove', e => {
+    if (!drawing) return;
+    const [x, y] = getPos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y); ctx.stroke();
+    [lastX, lastY] = [x, y]; hasDrawn = true;
+  });
+  canvas.addEventListener('mouseup', () => drawing = false);
+  canvas.addEventListener('mouseleave', () => drawing = false);
+
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; [lastX, lastY] = getPos(e); }, { passive: false });
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (!drawing) return;
+    const [x, y] = getPos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y); ctx.stroke();
+    [lastX, lastY] = [x, y]; hasDrawn = true;
+  }, { passive: false });
+  canvas.addEventListener('touchend', () => drawing = false);
+
+  function clearCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    hasDrawn = false;
+  }
+
+  // ── Name select ──
+  function selectName(btn) {
+    const name = btn.dataset.name;
+    if (signedMembers[name]) { showToast(name + ' hath already signed!'); return; }
+    currentName = name;
+
+    document.querySelectorAll('.name-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.getElementById('formTitle').textContent = 'Signing as: ' + name;
+    document.getElementById('signForm').classList.add('visible');
+
+    // reset
+    photoDataURL = null;
+    document.getElementById('uploadArea').style.display = 'block';
+    document.getElementById('photoPreviewWrap').classList.remove('visible');
+    document.getElementById('photoPreview').src = '';
+    document.getElementById('photoInput').value = '';
+    clearCanvas();
+    setTimeout(resizeCanvas, 60);
+  }
+
+  // ── Photo ──
+  function handlePhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      photoDataURL = ev.target.result;
+      document.getElementById('photoPreview').src = photoDataURL;
+      document.getElementById('photoPreviewWrap').classList.add('visible');
+      document.getElementById('uploadArea').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function changePhoto() {
+    document.getElementById('photoInputHidden').click();
+  }
+  document.getElementById('photoInputHidden').addEventListener('change', handlePhoto);
+
+  // ── Toast ──
+  function showToast(msg, success = false) {
     const t = document.getElementById('toast');
     t.textContent = msg;
+    t.className = 'toast' + (success ? ' success' : '');
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
+    setTimeout(() => t.classList.remove('show'), 3500);
   }
 
-  function submitContract() {
-    const inputs = document.querySelectorAll('.sig-input');
-    const unsigned = [];
-    const signed = [];
-    
-    inputs.forEach(input => {
-      if (!input.value.trim()) {
-        unsigned.push(input.dataset.name);
+  // ── Submit ──
+  async function submitSignature() {
+    if (!currentName) { showToast('Select thy name first!'); return; }
+    if (!photoDataURL) { showToast('Upload a photo of thyself!'); return; }
+    if (!hasDrawn) { showToast('Draw thy signature on the canvas!'); return; }
+
+    const btn = document.getElementById('submitSigBtn');
+    btn.disabled = true;
+
+    const sigDataURL = canvas.toDataURL('image/png');
+
+    document.getElementById('sendingOverlay').classList.add('active');
+
+    try {
+      const photoBlob = await dataURLtoBlob(photoDataURL);
+      const sigBlob = await dataURLtoBlob(sigDataURL);
+      const photoExt = (photoBlob.type.split('/')[1] || 'jpg').replace('jpeg','jpg');
+
+      const form = new FormData();
+
+      const payload = {
+        content: '📜 **The Alfonso Contract** — new signature received!',
+        embeds: [{
+          title: '✒ ' + currentName + ' has signed the Alfonso Contract',
+          color: 0x8b1a1a,
+          fields: [
+            { name: 'Signer', value: currentName, inline: true },
+            { name: 'Time', value: new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai' }), inline: true },
+            { name: 'Signatories so far', value: Object.keys(signedMembers).concat(currentName).join(', '), inline: false }
+          ],
+          image: { url: 'attachment://' + currentName + '_photo.' + photoExt },
+          thumbnail: { url: 'attachment://' + currentName + '_signature.png' },
+          footer: { text: 'Alfonso Contract • Friendgroup Council' }
+        }]
+      };
+
+      form.append('payload_json', JSON.stringify(payload));
+      form.append('files[0]', photoBlob, currentName + '_photo.' + photoExt);
+      form.append('files[1]', sigBlob, currentName + '_signature.png');
+
+      const res = await fetch(WEBHOOK, { method: 'POST', body: form });
+
+      document.getElementById('sendingOverlay').classList.remove('active');
+
+      if (res.ok || res.status === 204) {
+        signedMembers[currentName] = { photo: photoDataURL, sig: sigDataURL };
+        updateSignedList();
+
+        document.querySelectorAll('.name-btn').forEach(b => {
+          if (b.dataset.name === currentName) { b.classList.remove('active'); b.classList.add('done'); }
+        });
+
+        document.getElementById('signForm').classList.remove('visible');
+
+        const allSigned = ['Ryan','Mylo','Ektor','Mahbeer','Zohan','Jiahan'].every(n => signedMembers[n]);
+        document.getElementById('modalMsg').textContent = allSigned
+          ? 'All members have signed! The contract is fully sealed. Alfonso, thou art warned. ⚔️'
+          : currentName + ' hath signed and sealed their mark. Awaiting ' + ['Ryan','Mylo','Ektor','Mahbeer','Zohan','Jiahan'].filter(n => !signedMembers[n]).join(', ') + '.';
+
+        currentName = null;
+        photoDataURL = null;
+        document.getElementById('modal').classList.add('active');
       } else {
-        signed.push(input.value.trim());
+        const errText = await res.text();
+        throw new Error('HTTP ' + res.status + ': ' + errText);
       }
-    });
-
-    if (unsigned.length > 0) {
-      showToast(`Still waiting on: ${unsigned.join(', ')}`);
-      return;
+    } catch (err) {
+      document.getElementById('sendingOverlay').classList.remove('active');
+      showToast('Failed to send — ' + err.message);
+      console.error(err);
+      btn.disabled = false;
     }
-
-    document.getElementById('signer-list').textContent = 
-      `Signed by: ${signed.join(' · ')}`;
-    
-    document.getElementById('modal').classList.add('active');
   }
 
-  function closeModal() {
-    document.getElementById('modal').classList.remove('active');
+  function updateSignedList() {
+    const list = document.getElementById('signedList');
+    const entries = document.getElementById('signedEntries');
+    list.style.display = 'block';
+    entries.innerHTML = '';
+    Object.entries(signedMembers).forEach(([name, data]) => {
+      const div = document.createElement('div');
+      div.className = 'signed-entry';
+      div.innerHTML =
+        '<img class="thumb" src="' + data.photo + '" alt="' + name + '">' +
+        '<div class="signed-entry-info">' +
+          '<div class="signed-entry-name">' + name + '</div>' +
+          '<img class="signed-entry-sig" src="' + data.sig + '" alt="sig">' +
+        '</div>';
+      entries.appendChild(div);
+    });
   }
 
-  // Close modal on overlay click
-  document.getElementById('modal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
+  async function dataURLtoBlob(dataURL) {
+    const res = await fetch(dataURL);
+    return await res.blob();
+  }
+
+  function closeModal() { document.getElementById('modal').classList.remove('active'); }
+  document.getElementById('modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+  document.querySelectorAll('.life-heart').forEach(h => {
+    h.addEventListener('click', function() {
+      this.textContent = this.textContent === '❤️' ? '🖤' : '❤️';
+    });
   });
 </script>
 </body>
